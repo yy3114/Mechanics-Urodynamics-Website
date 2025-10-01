@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>尿路動力學之物理學基礎指南</title>
+    <!-- 引入 Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 MathJax for LaTeX rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+    <style>
+        /* 設定Inter字體和通用樣式 */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f9ff; /* 輕盈的藍色背景 */
+            color: #1f2937;
+        }
+        /* 定義卡片展開/收合的動畫效果 */
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+        .collapsible-content.expanded {
+            max-height: 800px; /* 設置一個足夠大的值來確保內容展開 */
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+        .law-title-container {
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .law-title-container:hover {
+            background-color: #bae6fd;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-8">
+    <div class="max-w-4xl mx-auto">
+        <header class="text-center mb-10">
+            <!-- 標題已更新，使用 span 讓「之」字變小且稍微上移 -->
+            <h1 class="text-4xl font-extrabold text-[#023e8a] mb-2">
+                尿路動力學<span class="text-2xl font-semibold align-super">之</span>物理學<br>
+                基礎指南
+            </h1>
+            <p class="text-xl text-[#0077b6]">深入理解膀胱與尿道的力學原理</p>
+            <p class="text-base text-gray-500 mt-3">點擊卡片標題以查看詳細的物理定律、公式與臨床應用。</p>
+        </header>
+
+        <section id="physics-guide" class="space-y-4">
+            <!-- 數據結構 (Law, Summary, Explanation, Formula) -->
+        </section>
+    </div>
+
+    <script>
+        const physicsConcepts = [
+            {
+                law: "Laplace's Law (拉普拉斯定律)",
+                summary: "解釋為何膀胱在充盈時，其壓力 $P$ 仍能保持在低水平。",
+                analogy: "想像**吹氣球**：健康的膀胱就像一個順滑的氣球，雖然它不斷變大（半徑 $r$ 增大），但其壁面也會變得更薄（張力 $T$ 變化不大），所以內部的壓力 $P$ 不會暴增。如果膀胱變硬，就像吹一個輪胎，壓力就會立刻飆升。",
+                explanation: "根據 Laplace 定律，圓柱形或球形器官的壓力 $P$ 與壁張力 $T$ 成正比，與半徑 $r$ 成反比：$P \\propto T/r$。膀胱壁的高順應性材料允許在容積增大（$r$ 增大）時，**壁厚度**不成比例地減小，使得整體張力 $T$ 不會劇烈升高，從而維持高順應性（低 $P$）。",
+                formula: "$$P = \\frac{2T}{r}$$ (對於球體近似)"
+            },
+            {
+                law: "阻力與流速的平方關係 (Quadratic Resistance)",
+                summary: "排尿壓力 $P_{det}$ 與尿流速 $Q$ 之間的主要關係模型。",
+                analogy: "想像**開車時的風阻**：如果你把車速加倍，你感受到的空氣阻力不會只是兩倍，而是四倍！同樣地，膀胱如果想讓尿流速 $Q$ 達到兩倍快，它需要克服的阻力壓力 $P_{det}$ 就必須達到**四倍**大。",
+                explanation: "在排尿過程中，特別是在較高的流速下，尿液流動通常被視為**紊流 (Turbulent Flow)**。因此，逼尿肌壓力 $P_{det}$ 與尿道阻力 $R_{uro}$ 乘上流速的平方成正比。若 $R_{uro}$ 不變，流速 $Q$ 減半，則所需壓力 $P_{det}$ 降為 $1/4$。",
+                formula: "$$P_{det} = R_{uro} \\cdot Q^2$$"
+            },
+            {
+                law: "Poiseuille's Law (泊肅葉定律)",
+                summary: "描述層流狀態下，尿道半徑 $r$ 對流體阻力 $R$ 的決定性影響。",
+                analogy: "想像**花園軟管的口徑**：如果你只是稍微用手指捏扁了水管口（半徑 $r$ 稍微減小），噴出來的水流就會大大受限。這個定律告訴我們，尿道半徑 $r$ 只要減少一半，阻力就會暴增 $2^4 = 16$ 倍！這是為什麼攝護腺肥大導致的微小口徑變化，會造成排尿困難的大問題。",
+                explanation: "泊肅葉定律描述了在**理想層流**條件下，管道阻力 $R$ 與半徑的四次方成反比。這表示尿道內徑的微小變化，會對排尿阻力產生巨大的影響。",
+                formula: "$$R \\propto \\frac{1}{\\text{Radius}^4} \\quad (R \\propto 1/r^4)$$"
+            },
+            {
+                law: "Bernoulli's Principle (伯努利原理)",
+                summary: "解釋尿液流經尿道狹窄點時，流速與靜壓力的變化。",
+                analogy: "想像**水管接上狹窄的噴嘴**：當水流通過一個很窄的噴嘴時，為了維持流量，流速會變得非常快。但在那個狹窄點上，**靜止**的水壓力會暫時降低。這解釋了為什麼在尿道梗阻點（狹窄處）之後，流速雖然加快，但後面的壓力反而變小。",
+                explanation: "根據伯努利原理，在流體系統中，總能量保持不變。當尿液流經狹窄（梗阻點）時，根據連續性原理流速 ($v$) 必須**增大**，這導致其**動壓力**增加，而相對的**靜壓力** ($P$) 則會相應**降低**。",
+                formula: "$$P + \\frac{1}{2}\\rho v^2 + \\rho gh = \\text{Constant}$$"
+            },
+            {
+                law: "功與能量 (Work and Energy)",
+                summary: "定義逼尿肌 (Detrusor) 在排尿過程中對尿液所做的總功 $W$。",
+                analogy: "想像**搬運工搬箱子**：功 $W$ 代表搬運工（膀胱）所付出的「總努力」。這個總努力取決於他推動箱子（壓力 $P_{det}$）的力度，以及他總共搬運了多少箱子（總體積 $V$）。所以，你排尿的總功，是壓力對體積累計的總積分。",
+                explanation: "逼尿肌所做的總功 $W$ 是逼尿肌壓力 ($P_{det}$) 對所排出體積 ($V$) 的積分。$$W = \\int P_{det} \\cdot dV$$。若流速相同但排尿時間延長，通常意味著排出的總體積 $V$ 增加，因此逼尿肌所做的總功 $W$ 會**增加**。",
+                formula: "$$W = \\int_{V_{start}}^{V_{end}} P_{det} \\cdot dV$$"
+            },
+            {
+                law: "壓力傳導與計算 (Pressure Subtraction)",
+                summary: "逼尿肌壓力 $P_{det}$ 的計算原理及測量誤差的影響。",
+                analogy: "想像**量體重時被人抱著**：你想知道自己（膀胱逼尿肌）真正用了多少力氣 $P_{det}$，但你量測到的總壓力 $P_{ves}$ 包含了肚子擠壓的力量 $P_{abd}$。所以，你必須把腹壓 $P_{abd}$ 減掉，才能得到膀胱單純的收縮力量。$$P_{det} = P_{ves} - P_{abd}$$",
+                explanation: "逼尿肌壓力 ($P_{det}$) 是通過減去腹壓 ($P_{abd}$) 從膀胱內壓 ($P_{ves}$) 中分離出來的。因此，若 $P_{abd}$ 測量被**低估**，計算結果 $P_{det}$ 將被**高估**相同的量。",
+                formula: "$$P_{det} = P_{ves} - P_{abd}$$"
+            },
+            {
+                law: "黏彈性與遲滯現象 (Viscoelasticity and Hysteresis)",
+                summary: "膀胱壁材料的非理想彈性特性在壓力-容積曲線上的體現。",
+                analogy: "想像**揉麵團或口香糖**：當你用力拉扯（膀胱充盈）時，它會抵抗，但當你放鬆（膀胱排空）時，它不會沿著完全一樣的平滑路徑復原。過程中會有一部分能量因為材料的「黏性」而轉換成熱能或耗散掉，這個耗散的能量就形成了圖形上的**遲滯環**。",
+                explanation: "膀胱壁具有黏彈性 (Viscoelasticity)。壓力-容積曲線上的**遲滯環**所包圍的面積，代表了充盈和排空週期中，由於材料內部的黏性摩擦，儲存的彈性勢能轉化為**熱能**而損失的能量耗散。",
+                formula: "無直接公式，概念上代表 $\\text{Energy Loss} = \\oint P_{det} dV$"
+            },
+            {
+                law: "幾何近似原理 (Geometric Approximation)",
+                summary: "用於超音波測量排尿後餘尿體積 (PVR) 的幾何基礎。",
+                analogy: "想像**測量一顆不太圓的雞蛋的體積**：你沒辦法用精確的球體公式。所以你測量它的長、寬、高，然後乘以一個修正係數 ($K \\approx 0.52$)。這個修正係數就是用來假定膀胱的形狀像一個**橢球體**，讓測量結果更接近實際體積。",
+                explanation: "超音波測量 PVR 時，通常使用三軸公式 $V = L \\cdot W \\cdot H \\cdot K$。其中 $K \\approx 0.52$ 是幾何轉換因子，用於將膀胱形狀近似為**橢球體**（如果近似為完美的球體，則 $K = \\pi/6 \\approx 0.523$）。" ,
+                formula: "$$V \\approx L \\cdot W \\cdot H \\cdot 0.52$$"
+            },
+        ];
+
+        const guideSection = document.getElementById('physics-guide');
+
+        // 渲染每個概念卡片
+        physicsConcepts.forEach((concept, index) => {
+            const card = document.createElement('div');
+            card.className = 'bg-white rounded-xl shadow-lg overflow-hidden border border-blue-200';
+            card.innerHTML = `
+                <div class="law-title-container p-4 sm:p-6 bg-blue-100 hover:bg-blue-200 flex justify-between items-center rounded-t-xl" data-index="${index}">
+                    <h2 class="text-xl sm:text-2xl font-semibold text-[#0077b6] flex-grow">
+                        ${concept.law}
+                    </h2>
+                    <svg class="w-6 h-6 text-[#0077b6] transform transition-transform duration-300 arrow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div id="content-${index}" class="collapsible-content">
+                    <div class="p-4 sm:p-6 bg-white">
+                        <p class="text-gray-700 font-medium mb-4 p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+                            <span class="text-red-500 font-bold">💡 淺顯解釋：</span> ${concept.analogy}
+                        </p>
+
+                        <p class="text-gray-700 font-medium mb-3">
+                            <span class="text-blue-600 font-bold">🎯 核心概念：</span> ${concept.summary}
+                        </p>
+                        
+                        <div class="border-t border-blue-100 pt-3">
+                            <h3 class="text-lg font-bold text-[#023e8a] mb-2">公式與專業應用</h3>
+                            <div class="bg-gray-50 p-3 rounded-lg text-sm mb-3 overflow-x-auto">
+                                ${concept.formula}
+                            </div>
+                            <p class="text-gray-800 leading-relaxed">
+                                <span class="text-blue-600 font-bold">🔬 尿路動力學應用：</span> ${concept.explanation}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            guideSection.appendChild(card);
+        });
+
+        // 設置折疊/展開功能
+        document.querySelectorAll('.law-title-container').forEach(header => {
+            header.addEventListener('click', () => {
+                const index = header.getAttribute('data-index');
+                const content = document.getElementById(`content-${index}`);
+                const icon = header.querySelector('.arrow-icon');
+                
+                // 翻轉箭頭圖標
+                icon.classList.toggle('rotate-180');
+
+                // 展開/收合內容
+                if (content.classList.contains('expanded')) {
+                    content.classList.remove('expanded');
+                } else {
+                    // 為了方便閱讀，這裡只展開當前點擊的卡片
+                    content.classList.add('expanded');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
