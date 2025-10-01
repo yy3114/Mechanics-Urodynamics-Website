@@ -57,7 +57,11 @@
                 基礎指南
             </h1>
             <p class="text-xl text-[#0077b6]">深入理解膀胱與尿道的力學原理</p>
-            <p class="text-base text-gray-500 mt-3">點擊卡片標題以查看詳細的物理定律、公式與臨床應用。</p>
+            <!-- 提示文字已更新，將「臨床應用」放在第二行 -->
+            <p class="text-base text-gray-500 mt-3">
+                點擊卡片標題以查看詳細的物理定律、公式與<br>
+                臨床應用。
+            </p>
         </header>
 
         <section id="physics-guide" class="space-y-4">
@@ -103,6 +107,89 @@
                 formula: "$$W = \\int_{V_{start}}^{V_{end}} P_{det} \\cdot dV$$"
             },
             {
+                law: "壓力傳導與計算 (Pressure Subtraction)",
+                summary: "逼尿肌壓力 $P_{det}$ 的計算原理及測量誤差的影響。",
+                analogy: "想像**量體重時被人抱著**：你想知道自己（膀胱逼尿肌）真正用了多少力氣 $P_{det}$，但你量測到的總壓力 $P_{ves}$ 包含了肚子擠壓的力量 $P_{abd}$。所以，你必須把腹壓 $P_{abd}$ 減掉，才能得到膀胱單純的收縮力量。$$P_{det} = P_{ves} - P_{abd}$$",
+                explanation: "逼尿肌壓力 ($P_{det}$) 是通過減去腹壓 ($P_{abd}$) 從膀胱內壓 ($P_{ves}$) 中分離出來的。因此，若 $P_{abd}$ 測量被**低估**，計算結果 $P_{det}$ 將被**高估**相同的量。",
+                formula: "$$P_{det} = P_{ves} - P_{abd}$$"
+            },
+            {
+                law: "黏彈性與遲滯現象 (Viscoelasticity and Hysteresis)",
+                summary: "膀胱壁材料的非理想彈性特性在壓力-容積曲線上的體現。",
+                analogy: "想像**揉麵團或口香糖**：當你用力拉扯（膀胱充盈）時，它會抵抗，但當你放鬆（膀胱排空）時，它不會沿著完全一樣的平滑路徑復原。過程中會有一部分能量因為材料的「黏性」而轉換成熱能或耗散掉，這個耗散的能量就形成了圖形上的**遲滯環**。",
+                explanation: "膀胱壁具有黏彈性 (Viscoelasticity)。壓力-容積曲線上的**遲滯環**所包圍的面積，代表了充盈和排空週期中，由於材料內部的黏性摩擦，儲存的彈性勢能轉化為**熱能**而損失的能量耗散。",
+                formula: "無直接公式，概念上代表 $\\text{Energy Loss} = \\oint P_{det} dV$"
+            },
+            {
+                law: "幾何近似原理 (Geometric Approximation)",
+                summary: "用於超音波測量排尿後餘尿體積 (PVR) 的幾何基礎。",
+                analogy: "想像**測量一顆不太圓的雞蛋的體積**：你沒辦法用精確的球體公式。所以你測量它的長、寬、高，然後乘以一個修正係數 ($K \\approx 0.52$)。這個修正係數就是用來假定膀胱的形狀像一個**橢球體**，讓測量結果更接近實際體積。",
+                explanation: "超音波測量 PVR 時，通常使用三軸公式 $V = L \\cdot W \\cdot H \\cdot K$。其中 $K \\approx 0.52$ 是幾何轉換因子，用於將膀胱形狀近似為**橢球體**（如果近似為完美的球體，則 $K = \\pi/6 \\approx 0.523$）。" ,
+                formula: "$$V \\approx L \\cdot W \\cdot H \\cdot 0.52$$"
+            },
+        ];
+
+        const guideSection = document.getElementById('physics-guide');
+
+        // 渲染每個概念卡片
+        physicsConcepts.forEach((concept, index) => {
+            const card = document.createElement('div');
+            card.className = 'bg-white rounded-xl shadow-lg overflow-hidden border border-blue-200';
+            card.innerHTML = `
+                <div class="law-title-container p-4 sm:p-6 bg-blue-100 hover:bg-blue-200 flex justify-between items-center rounded-t-xl" data-index="${index}">
+                    <h2 class="text-xl sm:text-2xl font-semibold text-[#0077b6] flex-grow">
+                        ${concept.law}
+                    </h2>
+                    <svg class="w-6 h-6 text-[#0077b6] transform transition-transform duration-300 arrow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </div>
+                <div id="content-${index}" class="collapsible-content">
+                    <div class="p-4 sm:p-6 bg-white">
+                        <p class="text-gray-700 font-medium mb-4 p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+                            <span class="text-red-500 font-bold">💡 淺顯解釋：</span> ${concept.analogy}
+                        </p>
+
+                        <p class="text-gray-700 font-medium mb-3">
+                            <span class="text-blue-600 font-bold">🎯 核心概念：</span> ${concept.summary}
+                        </p>
+                        
+                        <div class="border-t border-blue-100 pt-3">
+                            <h3 class="text-lg font-bold text-[#023e8a] mb-2">公式與專業應用</h3>
+                            <div class="bg-gray-50 p-3 rounded-lg text-sm mb-3 overflow-x-auto">
+                                ${concept.formula}
+                            </div>
+                            <p class="text-gray-800 leading-relaxed">
+                                <span class="text-blue-600 font-bold">🔬 尿路動力學應用：</span> ${concept.explanation}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            guideSection.appendChild(card);
+        });
+
+        // 設置折疊/展開功能
+        document.querySelectorAll('.law-title-container').forEach(header => {
+            header.addEventListener('click', () => {
+                const index = header.getAttribute('data-index');
+                const content = document.getElementById(`content-${index}`);
+                const icon = header.querySelector('.arrow-icon');
+                
+                // 翻轉箭頭圖標
+                icon.classList.toggle('rotate-180');
+
+                // 展開/收合內容
+                if (content.classList.contains('expanded')) {
+                    content.classList.remove('expanded');
+                } else {
+                    // 為了方便閱讀，這裡只展開當前點擊的卡片
+                    content.classList.add('expanded');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
                 law: "壓力傳導與計算 (Pressure Subtraction)",
                 summary: "逼尿肌壓力 $P_{det}$ 的計算原理及測量誤差的影響。",
                 analogy: "想像**量體重時被人抱著**：你想知道自己（膀胱逼尿肌）真正用了多少力氣 $P_{det}$，但你量測到的總壓力 $P_{ves}$ 包含了肚子擠壓的力量 $P_{abd}$。所以，你必須把腹壓 $P_{abd}$ 減掉，才能得到膀胱單純的收縮力量。$$P_{det} = P_{ves} - P_{abd}$$",
